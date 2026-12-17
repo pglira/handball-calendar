@@ -47,7 +47,9 @@ DEFAULT_DURATION = 120  # minutes
 
 def fetch(url, data=None):
     body = urllib.parse.urlencode(data).encode() if data else None
-    req = urllib.request.Request(url, data=body, headers={"User-Agent": "Mozilla/5.0"})
+    # The CDN of the portal rejects browser User-Agent strings from non-browser
+    # clients, so the request keeps the default User-Agent of urllib.
+    req = urllib.request.Request(url, data=body)
     with urllib.request.urlopen(req, timeout=60) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
